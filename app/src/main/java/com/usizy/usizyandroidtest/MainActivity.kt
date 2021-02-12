@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import androidx.appcompat.app.AppCompatActivity
+import com.clouddistrict.usizybuttonandroid.UsizyButton
 import com.clouddistrict.usizybuttonandroid.ui.FormActivity
 
 class MainActivity : AppCompatActivity() {
@@ -17,5 +18,9 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, FormActivity::class.java)
             startActivity(intent)
         }
+
+
+        val btnBaby = findViewById<UsizyButton>(R.id.btnBaby)
+        btnBaby.productId = "BABY_UPPER"
     }
 }
