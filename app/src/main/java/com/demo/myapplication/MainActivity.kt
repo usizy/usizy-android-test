@@ -1,6 +1,8 @@
 package com.demo.myapplication
 
 import android.os.Bundle
+import android.widget.ListView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.usizy.sizebutton.UsizyButton
@@ -10,13 +12,23 @@ import com.usizy.sizequeryandroid.model.SaveRecommendResponse
 
 class MainActivity : AppCompatActivity(), UsizyButtonListenerAdapter {
 
+    private val productIds = arrayOf(
+        "BABY_UPPER",
+        "BOY_FULL",
+        "GIRL_FULL",
+        "CHILD_FULL",
+        "FEMALE_FULL",
+        "MALE_FULL",
+        "HUMAN",
+        "PANT_WOMAN",
+        "UNISEX_FULL")
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         setSupportActionBar(findViewById(R.id.toolbar))
 
-        val btnBaby = findViewById<UsizyButton>(R.id.btnBaby)
-
+        val btnBaby = findViewById<UsizyButton>(R.id.btnUsizy)
         val config = UsizyButtonConfiguration()
         config.productId = "BABY_UPPER"
         config.sid = "e482fd0064a311eb8b5f43f219986229"
@@ -24,10 +36,11 @@ class MainActivity : AppCompatActivity(), UsizyButtonListenerAdapter {
         config.user = "AnonymousUser"
         config.logoResId = R.drawable.mango
         btnBaby.initialize(config)
-
-        val name = applicationContext.packageName
-
+        findViewById<TextView>(R.id.title).text = config.productId
         btnBaby.setOnSizeListener(this)
+
+        val myListAdapter = MyListAdapter(this, productIds)
+        findViewById<ListView>(R.id.listView).adapter = myListAdapter
     }
 
     override fun onRecommendedSize(productId: String?, response: SaveRecommendResponse?) {
