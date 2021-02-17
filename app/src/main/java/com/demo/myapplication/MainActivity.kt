@@ -12,8 +12,8 @@ import com.usizy.sizequeryandroid.model.SaveRecommendResponse
 
 class MainActivity : AppCompatActivity(), UsizyButtonListenerAdapter {
 
-    private val productIds = arrayOf(
-        "BABY_UPPER",
+    private val productIds = arrayOf<String>(
+        /*"BABY_UPPER",
         "BOY_FULL",
         "GIRL_FULL",
         "CHILD_FULL",
@@ -21,7 +21,8 @@ class MainActivity : AppCompatActivity(), UsizyButtonListenerAdapter {
         "MALE_FULL",
         "HUMAN",
         "PANT_WOMAN",
-        "UNISEX_FULL")
+        "UNISEX_FULL"*/
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
