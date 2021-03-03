@@ -21,8 +21,6 @@ class MyListAdapter(private val context: MainActivity, private val productIds: A
         val btnUsizy = rowView.findViewById<UsizyButton>(R.id.btnUsizy)
         val config = UsizyButtonConfiguration()
         config.productId = productId
-        config.sid = "e482fd0064a311eb8b5f43f219986229"
-        config.sk = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzaWQiOiJlNDgyZmQwMDY0YTMxMWViOGI1ZjQzZjIxOTk4NjIyOSIsInZAZSI6WzVdLCJ1aWQiOiJlNDgyZmQwMDY0YTMxMWViOGI1ZjQzZjIxOTk4NjIyOSJ9.brl5YQA4H-GG4SrAUiqu_wcbccQp4MxEmZkAEtwbXmg"
         config.user = "AnonymousUser"
         btnUsizy.initialize(config)
 

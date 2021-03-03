@@ -12,16 +12,29 @@ import com.usizy.sizequeryandroid.model.SaveRecommendResponse
 
 class MainActivity : AppCompatActivity(), UsizyButtonListenerAdapter {
 
-    private val productIds = arrayOf<String>(
-        /*"BABY_UPPER",
+    private val productIds = arrayOf(
+        "BABY_UPPER",
         "BOY_FULL",
-        "GIRL_FULL",
+        "BOY_LOWER",
+        "BOY_UPPER",
         "CHILD_FULL",
+        "CHILD_UPPER",
         "FEMALE_FULL",
-        "MALE_FULL",
+        "FEMALE_LOWER",
+        "FEMALE_UPPER",
+        "GIRL_FULL",
+        "GIRL_LOWER",
+        "GIRL_UPPER",
         "HUMAN",
+        "MALE_FULL",
+        "MALE_LOWER",
+        "MALE_UPPER",
         "PANT_WOMAN",
-        "UNISEX_FULL"*/
+        "UNISEX_UPPER",
+        "UNISEX",
+        "UNISEX_FULL",
+        "UNISEX_LOWER",
+        "HUMAN_UPPER"
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,8 +45,6 @@ class MainActivity : AppCompatActivity(), UsizyButtonListenerAdapter {
         val btnBaby = findViewById<UsizyButton>(R.id.btnUsizy)
         val config = UsizyButtonConfiguration()
         config.productId = "BABY_UPPER"
-        config.sid = "e482fd0064a311eb8b5f43f219986229"
-        config.sk = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzaWQiOiJlNDgyZmQwMDY0YTMxMWViOGI1ZjQzZjIxOTk4NjIyOSIsInZAZSI6WzVdLCJ1aWQiOiJlNDgyZmQwMDY0YTMxMWViOGI1ZjQzZjIxOTk4NjIyOSJ9.brl5YQA4H-GG4SrAUiqu_wcbccQp4MxEmZkAEtwbXmg"
         config.user = "AnonymousUser"
         config.logoResId = R.drawable.mango
         btnBaby.initialize(config)
