@@ -20,7 +20,7 @@ allprojects {
         jcenter()
 
         maven {
-            url "https://api.bitbucket.org/2.0/repositories/usizy/usizy-android-sdk/src/release"
+            url "https://bitbucket.org/usizy/usizy-android-sdk/raw/release/"
         }
     }
 }
