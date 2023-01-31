@@ -1,4 +1,4 @@
-package com.usizy.usizyandroidtest
+package com.demo.myapplication
 
 import org.junit.Test
 
