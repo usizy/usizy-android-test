@@ -5,6 +5,8 @@ import android.widget.ListView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.usizy.sizebutton.UsizyButton
 import com.usizy.sizebutton.listeners.UsizyButtonListenerAdapter
 import com.usizy.sizebutton.model.UsizyButtonConfiguration
@@ -13,6 +15,10 @@ import com.usizy.sizequeryandroid.model.SaveRecommendResponse
 class MainActivity : AppCompatActivity(), UsizyButtonListenerAdapter {
 
     private val productIds = arrayOf(
+        "FEMALE_SHOES",
+        "UNISEX_SHOES",
+        "MALE_SHOES",
+        "HUMAN_SHOES",
         "BABY_UPPER",
         "BOY_FULL",
         "BOY_LOWER",
@@ -52,7 +58,17 @@ class MainActivity : AppCompatActivity(), UsizyButtonListenerAdapter {
         btnBaby.setOnSizeListener(this)
 
         val myListAdapter = MyListAdapter(this, productIds)
-        findViewById<ListView>(R.id.listView).adapter = myListAdapter
+        val listView = findViewById<ListView>(R.id.listView)
+        listView.adapter = myListAdapter
+
+        // With targetSdk 35+ the app is drawn edge-to-edge on Android 15+, so keep the
+        // content clear of the status bar and the list clear of the navigation bar.
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
+            listView.setPadding(0, 0, 0, systemBars.bottom)
+            insets
+        }
     }
 
     override fun onRecommendedSize(productId: String?, response: SaveRecommendResponse?) {
